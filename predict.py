@@ -24,7 +24,8 @@ class Prediction():
                  device='cuda:0',
                  Neual_Network='net1'):
         
-        torch.cuda.set_device(device)
+        if str(device).startswith('cuda'):
+            torch.cuda.set_device(device)
         if Neual_Network == 'net1':
         
             self.net = Net1().to(device)
@@ -175,7 +176,7 @@ class Prediction():
         true_data[:,1:] = binary_test[:tst_idx,[0,1,3,4,5]]
         y_true = []
         for i in range(tst_idx):
-            y = int(np.where((true_data[i]==circuits_binary).all(axis=1)==True)[0])
+            y = int(np.where((true_data[i]==circuits_binary).all(axis=1)==True)[0][0])
             y_true.append(y)
         y_true=np.array(y_true)
 

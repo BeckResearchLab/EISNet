@@ -17,7 +17,7 @@ class main():
             'Samples': 200,
             'Scaling': True,
             'Scaling Type': ['stand','minmax'],
-            'Device': 'cuda:2',
+            'Device': 'mps',
             'model': 'net1',
             'Start Training': False,
             'continue_training': False,
